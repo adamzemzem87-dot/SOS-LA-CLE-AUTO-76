@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOS LA CLE AUTO 76 | Dépannage Serrurerie Automobile 24h/24</title>
+    <meta name="description" content="Expert en serrurerie automobile à Petit-Quevilly. Ouverture de porte, copie de clés, programmation électronique. Intervention rapide 24h/24.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',   // Bleu Nuit Premium
+                        secondary: '#2563EB', // Bleu Sécurité
+                        accent: '#DC2626',    // Rouge Urgence
+                        whatsapp: '#25D366',
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .btn-hover-effect {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-hover-effect:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.3);
+        }
+        .whatsapp-pulse {
+            box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            animation: pulse-whatsapp 2s infinite;
+        }
+        @keyframes pulse-whatsapp {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .loader {
+            border-top-color: #2563EB;
+            animation: spinner 1.5s linear infinite;
+        }
+        @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        [v-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 overflow-x-hidden" x-data="{ mobileMenu: false, loading: true }" x-init="setTimeout(() => loading = false, 800)">
+
+    <div x-show="loading" class="fixed inset-0 z-[100] flex items-center justify-center bg-white">
+        <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12"></div>
+    </div>
+
+    <a href="https://wa.me/33625692847" target="_blank" 
+       class="whatsapp-pulse fixed bottom-6 right-6 z-[90] bg-whatsapp text-white p-4 rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110">
+        <i class="fab fa-whatsapp text-3xl"></i>
+        <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-500 font-bold ml-2">WhatsApp</span>
+    </a>
+
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-primary text-white grid grid-cols-2 z-50 border-t border-slate-700">
+        <a href="tel:0625692847" class="flex items-center justify-center py-4 bg-secondary font-bold uppercase tracking-wider text-sm">
+            <i class="fas fa-phone-alt mr-2 animate-bounce"></i> Appeler
+        </a>
+        <a href="https://wa.me/33625692847" class="flex items-center justify-center py-4 bg-whatsapp font-bold uppercase tracking-wider text-sm border-l border-white/10">
+            <i class="fab fa-whatsapp mr-2"></i> Message
+        </a>
+    </div>
+
+    <nav class="fixed w-full z-40 glass-morphism border-b border-slate-200 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2 group cursor-pointer">
+                    <div class="bg-secondary p-2 rounded-lg group-hover:rotate-12 transition-transform">
+                        <i class="fas fa-key text-white text-xl font-bold"></i>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="text-xl font-extrabold tracking-tighter text-primary">SOS LA CLE AUTO 76</span>
+                        <span class="text-[10px] uppercase tracking-widest text-secondary font-bold">Dépannage 24/7</span>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#accueil" class="font-semibold text-slate-600 hover:text-secondary transition">Accueil</a>
+                    <a href="#services" class="font-semibold text-slate-600 hover:text-secondary transition">Services</a>
+                    <a href="#avis" class="font-semibold text-slate-600 hover:text-secondary transition">Avis</a>
+                    <a href="#contact" class="font-semibold text-slate-600 hover:text-secondary transition">Contact</a>
+                    <a href="tel:0625692847" class="bg-secondary text-white px-6 py-2.5 rounded-full font-bold btn-hover-effect flex items-center gap-2">
+                        <i class="fas fa-phone-alt text-sm"></i> 06 25 69 28 47
+                    </a>
+                </div>
+
+                <button @click="mobileMenu = !mobileMenu" class="md:hidden text-primary p-2">
+                    <i class="fas fa-bars text-2xl" x-show="!mobileMenu"></i>
+                    <i class="fas fa-times text-2xl" x-show="mobileMenu"></i>
+                </button>
+            </div>
+        </div>
+
+        <div x-show="mobileMenu" x-transition class="md:hidden bg-white border-b border-slate-200 px-4 py-6 space-y-4">
+            <a href="#services" @click="mobileMenu = false" class="block text-lg font-bold">Nos Services</a>
+            <a href="#avis" @click="mobileMenu = false" class="block text-lg font-bold">Témoignages</a>
+            <a href="#contact" @click="mobileMenu = false" class="block text-lg font-bold">Nous trouver</a>
+            <div class="pt-4 flex flex-col gap-3">
+                <a href="tel:0625692847" class="w-full bg-secondary text-white text-center py-4 rounded-xl font-bold italic underline-offset-4 decoration-white/30">Appeler maintenant</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="accueil" class="relative min-h-screen flex items-center pt-20 hero-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl" data-aos="fade-right" data-aos-duration="1000">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full text-white text-sm font-bold mb-6">
+                    <span class="flex h-2 w-2 rounded-full bg-green-400 animate-pulse"></span>
+                    DISPONIBLE IMMÉDIATEMENT - 24H/24 & 7J/7
+                </div>
+                <h1 class="text-4xl md:text-7xl font-extrabold text-white leading-tight mb-6">
+                    Dépannage <span class="text-secondary italic">Clé Auto</span> & Serrurerie à Rouen
+                </h1>
+                <p class="text-xl text-slate-300 mb-10 max-w-2xl leading-relaxed">
+                    Perte de clé, porte bloquée ou problème d'électronique ? Nos experts interviennent en moins de 30 minutes à Petit-Quevilly et dans tout le 76.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="tel:0625692847" class="flex-1 sm:flex-none bg-secondary text-white text-lg font-black px-8 py-5 rounded-2xl btn-hover-effect flex items-center justify-center gap-3">
+                        <i class="fas fa-phone-volume text-2xl animate-pulse"></i> APPEL D'URGENCE
+                    </a>
+                    <a href="https://wa.me/33625692847" class="flex-1 sm:flex-none bg-white text-primary text-lg font-bold px-8 py-5 rounded-2xl btn-hover-effect flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-2xl text-whatsapp"></i> MESSAGE WHATSAPP
+                    </a>
+                </div>
+                <div class="mt-12 flex flex-wrap gap-8 text-white/60 text-sm">
+                    <div class="flex items-center gap-2"><i class="fas fa-check-circle text-secondary"></i> Intervention < 30min</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check-circle text-secondary"></i> Devis Gratuit</div>
+                    <div class="flex items-center gap-2"><i class="fas fa-check-circle text-secondary"></i> Toutes Marques</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative -mt-16 z-20 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="bg-white p-6 rounded-2xl shadow-xl flex items-center gap-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="h-12 w-12 bg-blue-100 rounded-full flex items-center justify-center text-secondary">
+                    <i class="fas fa-shipping-fast text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-primary">Rapidité</h4>
+                    <p class="text-xs text-slate-500">Intervention éclair</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-xl flex items-center gap-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="h-12 w-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                    <i class="fas fa-user-check text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-primary">Expertise</h4>
+                    <p class="text-xs text-slate-500">10+ ans d'expérience</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-xl flex items-center gap-4" data-aos="zoom-in" data-aos-delay="300">
+                <div class="h-12 w-12 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">
+                    <i class="fas fa-tools text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-primary">Toutes Marques</h4>
+                    <p class="text-xs text-slate-500">BMW, Renault, Audi...</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-xl flex items-center gap-4" data-aos="zoom-in" data-aos-delay="400">
+                <div class="h-12 w-12 bg-orange-100 rounded-full flex items-center justify-center text-orange-600">
+                    <i class="fas fa-shield-alt text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-primary">Transparence</h4>
+                    <p class="text-xs text-slate-500">Prix annoncés à l'avance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 px-4 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-secondary font-bold tracking-widest uppercase text-sm mb-4">Nos Solutions Professionnelles</h2>
+                <p class="text-4xl md:text-5xl font-black text-primary">Un service complet de serrurerie</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group bg-white p-10 rounded-3xl border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors duration-300">
+                        <i class="fas fa-car-side text-3xl text-secondary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Ouverture de véhicule</h3>
+                    <p class="text-slate-500 leading-relaxed">Oubli des clés à l'intérieur ? Ouverture sans aucun dommage sur la carrosserie ou la serrure.</p>
+                </div>
+
+                <div class="group bg-white p-10 rounded-3xl border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors duration-300">
+                        <i class="fas fa-copy text-3xl text-secondary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Double de clés</h3>
+                    <p class="text-slate-500 leading-relaxed">Copie de clés toutes marques (centralisée ou non) effectuée sur place immédiatement.</p>
+                </div>
+
+                <div class="group bg-white p-10 rounded-3xl border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors duration-300">
+                        <i class="fas fa-microchip text-3xl text-secondary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Électronique & Codage</h3>
+                    <p class="text-slate-500 leading-relaxed">Reprogrammation de transpondeurs et synchronisation des télécommandes d'origine.</p>
+                </div>
+
+                <div class="group bg-white p-10 rounded-3xl border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors duration-300">
+                        <i class="fas fa-lock-open text-3xl text-secondary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Perte Totale</h3>
+                    <p class="text-slate-500 leading-relaxed">Même sans aucune clé, nous recréons votre clé à partir du cylindre de votre véhicule.</p>
+                </div>
+
+                <div class="group bg-white p-10 rounded-3xl border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors duration-300">
+                        <i class="fas fa-battery-half text-3xl text-secondary group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Réparation de clé</h3>
+                    <p class="text-slate-500 leading-relaxed">Bouton cassé, pile HS ou coque abîmée ? Nous redonnons vie à votre télécommande.</p>
+                </div>
+
+                <div class="group bg-primary p-10 rounded-3xl shadow-xl flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Besoin d'un devis ?</h3>
+                        <p class="text-slate-400">Envoyez la photo de votre clé sur WhatsApp pour une réponse en 2 minutes.</p>
+                    </div>
+                    <a href="https://wa.me/33625692847" class="mt-8 bg-whatsapp text-white py-3 rounded-xl font-bold text-center flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp"></i> Envoyer Photo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4">
+        <div class="max-w-6xl mx-auto bg-accent rounded-[3rem] p-8 md:p-20 text-center relative overflow-hidden shadow-2xl">
+            <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+            <div class="relative z-10" data-aos="zoom-in">
+                <h2 class="text-white text-3xl md:text-6xl font-black mb-8 leading-tight italic">
+                    URGENCE DÉPANNAGE 24H/24<br>À PETIT-QUEVILLY !
+                </h2>
+                <div class="flex flex-col md:flex-row justify-center gap-6">
+                    <a href="tel:0625692847" class="bg-white text-accent text-2xl font-black py-6 px-12 rounded-full shadow-2xl btn-hover-effect">
+                        <i class="fas fa-phone-alt animate-bounce mr-3"></i> 06 25 69 28 47
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="avis" class="py-24 px-4 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-center text-4xl font-black text-primary mb-16">La confiance de nos clients</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-slate-50 p-8 rounded-3xl relative" data-aos="fade-right">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 mb-6 italic">"Clé cassée dans le neiman à 22h. SOS LA CLE AUTO est arrivé en 15 min. Très pro et prix annoncé respecté. Merci !"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-white font-bold text-xs">MK</div>
+                        <span class="font-bold">Marc K.</span>
+                    </div>
+                    <i class="fas fa-quote-right absolute bottom-8 right-8 text-slate-200 text-4xl"></i>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-3xl relative border-2 border-secondary" data-aos="fade-up">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 mb-6 italic">"J'ai perdu toutes mes clés de voiture. Ils ont pu me refaire une clé électronique directement sur place. Impressionnant !"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-white font-bold text-xs">SL</div>
+                        <span class="font-bold">Sandrine L.</span>
+                    </div>
+                    <i class="fas fa-quote-right absolute bottom-8 right-8 text-slate-200 text-4xl"></i>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-3xl relative" data-aos="fade-left">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 mb-6 italic">"Service rapide pour un double de carte Renault. Moitié moins cher qu'en concession. Accueil très sympa."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-white font-bold text-xs">TR</div>
+                        <span class="font-bold">Thomas R.</span>
+                    </div>
+                    <i class="fas fa-quote-right absolute bottom-8 right-8 text-slate-200 text-4xl"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-4 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
+            <div data-aos="fade-right">
+                <h2 class="text-4xl font-black mb-8">Nous contacter</h2>
+                <p class="text-slate-400 mb-10 text-lg">Nous sommes basés à Petit-Quevilly et intervenons dans tout le département du 76 (Rouen, Elbeuf, Barentin...).</p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-secondary/20 p-4 rounded-xl text-secondary">
+                            <i class="fas fa-map-marker-alt text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Notre Adresse</h4>
+                            <p class="text-slate-400 text-sm italic underline decoration-secondary">7 Bd Charles de Gaulle, 76140 Le Petit-Quevilly</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-secondary/20 p-4 rounded-xl text-secondary">
+                            <i class="fas fa-phone-alt text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Téléphone 24/7</h4>
+                            <a href="tel:0625692847" class="text-2xl font-black text-white hover:text-secondary transition">06 25 69 28 47</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-secondary/20 p-4 rounded-xl text-secondary">
+                            <i class="fas fa-clock text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Horaires d'ouverture</h4>
+                            <p class="text-slate-400">Ouvert sans interruption 24h/24 et 7j/7</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 rounded-3xl overflow-hidden grayscale border border-slate-700 h-64 shadow-2xl">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2595.666274488827!2d1.0565818!3d49.4152864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e0df077d8a9e0f%3A0xc3f1737e42d72199!2s7%20Bd%20Charles%20de%20Gaulle%2C%2076140%20Le%20Petit-Quevilly!5e0!3m2!1sfr!2sfr!4v1700000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[2rem] p-8 md:p-12 text-slate-900 shadow-2xl shadow-blue-900/20" data-aos="fade-left">
+                <h3 class="text-2xl font-bold mb-6">Un message ? Une question ?</h3>
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold mb-2">Nom Complet</label>
+                        <input type="text" class="w-full bg-slate-100 border-none rounded-xl p-4 focus:ring-2 focus:ring-secondary outline-none transition" placeholder="Votre nom...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">Téléphone</label>
+                        <input type="tel" class="w-full bg-slate-100 border-none rounded-xl p-4 focus:ring-2 focus:ring-secondary outline-none transition" placeholder="Votre numéro...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">Votre Modèle de voiture</label>
+                        <input type="text" class="w-full bg-slate-100 border-none rounded-xl p-4 focus:ring-2 focus:ring-secondary outline-none transition" placeholder="Ex: Golf 7, Clio 4...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">Votre Message</label>
+                        <textarea class="w-full bg-slate-100 border-none rounded-xl p-4 h-32 focus:ring-2 focus:ring-secondary outline-none transition" placeholder="Décrivez votre problème..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-primary text-white font-black py-4 rounded-xl btn-hover-effect flex items-center justify-center gap-2">
+                        ENVOYER LA DEMANDE <i class="fas fa-paper-plane text-sm"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black text-white py-12 px-4 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex flex-col items-center md:items-start leading-none">
+                <span class="text-2xl font-black italic">SOS LA CLE AUTO 76</span>
+                <span class="text-xs text-slate-500 uppercase tracking-widest mt-1">Serrurerie Automobile Haute-Normandie</span>
+            </div>
+            <div class="text-slate-500 text-sm text-center md:text-right italic underline-offset-4 underline decoration-slate-800">
+                &copy; 2026 SOS LA CLE AUTO 76 - Réalisé pour une performance maximale.
+                <br><span class="text-[10px]">Mentions légales | Cookies | Confidentialité</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Script pour changer l'apparence du header au scroll
+        window.onscroll = function() {
+            const nav = document.querySelector('nav');
+            if (window.pageYOffset > 50) {
+                nav.classList.add('py-1', 'shadow-lg');
+            } else {
+                nav.classList.remove('py-1', 'shadow-lg');
+            }
+        };
+    </script>
+</body>
+</html>
